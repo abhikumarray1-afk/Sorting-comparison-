@@ -1,1 +1,384 @@
 
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DSA Sorting Comparison</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2ff;
+            margin: 0;
+            text-align: center;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .box {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px #bbb;
+        }
+
+        input {
+            width: 85%;
+            padding: 12px;
+            margin: 15px;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .results {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .result {
+            flex: 1;
+            min-width: 220px;
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .time {
+            color: #2563eb;
+            font-weight: bold;
+            font-size: 22px;
+        }
+
+        footer {
+            background: #172554;
+            color: white;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Sorting Algorithm Comparison</h1>
+    <h3>Bubble Sort vs Merge Sort</h3>
+    <p>Data Structures and Algorithms Project</p>
+</header>
+
+<div class="container">
+
+    <div class="box">
+        <h2>Enter Array Elements</h2>
+
+        <input type="text" id="array"
+        value="64,25,12,22,11,90,34">
+
+        <br>
+
+        <button onclick="compare()">Compare Sorting</button>
+
+        <p id="error"></p>
+    </div>
+
+    <div class="box">
+        <h2>Sorting Results</h2>
+
+        <div class="results">
+
+            <div class="result">
+                <h2>Bubble Sort</h2>
+
+                <p>Time: O(n²)</p>
+                <p>Space: O(1)</p>
+
+                <p class="time" id="bt">--</p>
+
+                <p id="bo">Output</p>
+                <p id="bc">Comparisons: --</p>
+                <p id="bs">Swaps: --</p>
+            </div>
+
+            <div class="result">
+                <h2>Merge Sort</h2>
+
+                <p>Time: O(n log n)</p>
+                <p>Space: O(n)</p>
+
+                <p class="time" id="mt">--</p>
+
+                <p id="mo">Output</p>
+                <p id="mc">Comparisons: --</p>
+                <p id="ms">Merges: --</p>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="box">
+        <h2>Performance Comparison</h2>
+        <div id="comparison">
+            Run both algorithms to compare performance.
+        </div>
+    </div>
+
+    <div class="box">
+        <h2>Algorithm Explanation</h2>
+
+        <h3>1. Bubble Sort</h3>
+        <p>
+        Bubble Sort compares adjacent elements and swaps
+        them if they are in the wrong order.
+        </p>
+
+        <h3>2. Merge Sort</h3>
+        <p>
+        Merge Sort divides the array into smaller parts,
+        sorts them recursively and merges them.
+        </p>
+    </div>
+
+    <div class="box">
+        <h2>Project PDF</h2>
+        <iframe src="assignment.pdf"
+        width="100%" height="450"></iframe>
+    </div>
+
+</div>
+
+<footer>
+    <p>DSA Sorting Comparison Project</p>
+</footer>
+
+<script>
+
+// BUBBLE SORT ALGORITHM
+
+function bubbleSort(arr) {
+
+    let a = [...arr];
+    let comparisons = 0;
+    let swaps = 0;
+
+    for (let i = 0; i < a.length - 1; i++) {
+
+        let swapped = false;
+
+        for (let j = 0; j < a.length - i - 1; j++) {
+
+            comparisons++;
+
+            if (a[j] > a[j + 1]) {
+
+                let temp = a[j];
+                a[j] = a[j + 1];
+                a[j + 1] = temp;
+
+                swaps++;
+                swapped = true;
+            }
+        }
+
+        if (!swapped)
+            break;
+    }
+
+    return {
+        result: a,
+        comparisons: comparisons,
+        swaps: swaps
+    };
+}
+
+
+// MERGE SORT ALGORITHM
+
+let mergeComparisons = 0;
+let mergeCount = 0;
+
+function mergeSort(arr) {
+
+    if (arr.length <= 1)
+        return arr;
+
+    let mid = Math.floor(arr.length / 2);
+
+    let left = arr.slice(0, mid);
+    let right = arr.slice(mid);
+
+    left = mergeSort(left);
+    right = mergeSort(right);
+
+    return merge(left, right);
+}
+
+
+// MERGE FUNCTION
+
+function merge(left, right) {
+
+    let result = [];
+
+    let i = 0;
+    let j = 0;
+
+    while (i < left.length && j < right.length) {
+
+        mergeComparisons++;
+
+        if (left[i] <= right[j]) {
+            result.push(left[i]);
+            i++;
+        }
+        else {
+            result.push(right[j]);
+            j++;
+        }
+    }
+
+    while (i < left.length) {
+        result.push(left[i]);
+        i++;
+    }
+
+    while (j < right.length) {
+        result.push(right[j]);
+        j++;
+    }
+
+    mergeCount++;
+
+    return result;
+}
+
+
+// PERFORMANCE COMPARISON
+
+function compare() {
+
+    let input = document.getElementById("array").value.trim();
+
+    if (!input) {
+        document.getElementById("error").innerText =
+            "Please enter array elements.";
+        return;
+    }
+
+    let arr = input.split(",").map(x => x.trim());
+
+    if (arr.some(x => x === "" || !Number.isFinite(Number(x)))) {
+        document.getElementById("error").innerText =
+            "Enter valid numbers separated by commas.";
+        return;
+    }
+
+    arr = arr.map(Number);
+
+    if (arr.length > 5000) {
+        document.getElementById("error").innerText =
+            "Maximum 5000 elements allowed.";
+        return;
+    }
+
+    document.getElementById("error").innerText = "";
+
+    // Same original array for both algorithms
+
+    let start1 = performance.now();
+
+    let bubble = bubbleSort(arr);
+
+    let end1 = performance.now();
+
+    mergeComparisons = 0;
+    mergeCount = 0;
+
+    let start2 = performance.now();
+
+    let merged = mergeSort([...arr]);
+
+    let end2 = performance.now();
+
+    let bubbleTime = end1 - start1;
+    let mergeTime = end2 - start2;
+
+    // Display Bubble Sort results
+
+    document.getElementById("bt").innerText =
+        bubbleTime.toFixed(5) + " ms";
+
+    document.getElementById("bo").innerText =
+        "Sorted: " + bubble.result.join(", ");
+
+    document.getElementById("bc").innerText =
+        "Comparisons: " + bubble.comparisons;
+
+    document.getElementById("bs").innerText =
+        "Swaps: " + bubble.swaps;
+
+
+    // Display Merge Sort results
+
+    document.getElementById("mt").innerText =
+        mergeTime.toFixed(5) + " ms";
+
+    document.getElementById("mo").innerText =
+        "Sorted: " + merged.join(", ");
+
+    document.getElementById("mc").innerText =
+        "Comparisons: " + mergeComparisons;
+
+    document.getElementById("ms").innerText =
+        "Merge operations: " + mergeCount;
+
+
+    // Compare performance
+
+    let faster =
+        bubbleTime < mergeTime ?
+        "Bubble Sort" : "Merge Sort";
+
+    let same =
+        JSON.stringify(bubble.result) ===
+        JSON.stringify(merged);
+
+    document.getElementById("comparison").innerHTML =
+
+        "<p>Input Size: " + arr.length + "</p>" +
+
+        "<p>Bubble Sort Time: " +
+        bubbleTime.toFixed(5) + " ms</p>" +
+
+        "<p>Merge Sort Time: " +
+        mergeTime.toFixed(5) + " ms</p>" +
+
+        "<p>Faster in this run: <b>" +
+        (bubbleTime === mergeTime ? "Equal" : faster) +
+        "</b></p>" +
+
+        "<p>Both outputs correct and equal: <b>" +
+        (same ? "YES" : "NO") + "</b></p>";
+}
+
+</script>
+
+</body>
+</html>
+
